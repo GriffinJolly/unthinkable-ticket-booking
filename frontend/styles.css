@@ -1,0 +1,357 @@
+/*
+ * Ticket-stub aesthetic: warm paper, ink, one stub-red accent, dashed tear
+ * lines. No CSS framework - the whole UI is about twelve components and a seat
+ * grid, and a framework would be more bytes than the app.
+ */
+
+:root {
+  color-scheme: light;
+
+  --paper: #f7f4ef;
+  --card: #fffdf9;
+  --ink: #1b1917;
+  --ink-soft: #6d665f;
+  --ink-faint: #a29a91;
+  --rule: #ddd5c9;
+
+  --accent: #b23a2b;        /* stub red - actions, prices, brand */
+  --accent-soft: #f6e3df;
+  --held: #c2871a;          /* amber - somebody's checkout window is open */
+  --held-soft: #f8ecd2;
+  --mine: #2e6a58;          /* green - yours */
+  --mine-soft: #dfeee8;
+
+  --radius: 3px;
+  --serif: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.02rem; }
+p { margin: 0 0 0.7rem; }
+a { color: var(--accent); }
+
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+/* --- header ------------------------------------------------------------- */
+
+header.bar {
+  border-bottom: 1px solid var(--rule);
+  background: var(--card);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.bar .wrap {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 60px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.brand span { color: var(--accent); }
+
+nav { display: flex; gap: 4px; flex-wrap: wrap; margin-right: auto; }
+
+nav a {
+  padding: 5px 10px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+nav a:hover { background: var(--paper); color: var(--ink); }
+nav a.on { background: var(--accent-soft); color: var(--accent); }
+
+.who { font-size: 0.83rem; color: var(--ink-soft); text-align: right; }
+.who strong { display: block; color: var(--ink); font-weight: 600; }
+
+/* --- generic bits ------------------------------------------------------- */
+
+main { padding: 26px 0 90px; }
+
+.page-head { margin-bottom: 20px; }
+.page-head p { color: var(--ink-soft); margin: 4px 0 0; max-width: 62ch; }
+
+.eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.tear { border: 0; border-top: 1px dashed var(--rule); margin: 14px 0; }
+
+.muted { color: var(--ink-soft); }
+.small { font-size: 0.85rem; }
+.mono { font-family: var(--mono); }
+.right { text-align: right; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.spread { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+.stack > * + * { margin-top: 14px; }
+
+button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 8px 15px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #000; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+button.primary { background: var(--accent); border-color: var(--accent); }
+button.primary:hover:not(:disabled) { background: #9a2f22; }
+
+button.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+button.ghost:hover:not(:disabled) { background: var(--paper); border-color: var(--ink-faint); }
+
+button.link {
+  background: none; border: 0; color: var(--accent);
+  padding: 0; text-decoration: underline; font-size: inherit;
+}
+button.tiny { padding: 4px 9px; font-size: 0.8rem; }
+
+label { display: block; font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 4px; }
+
+input, select, textarea {
+  font: inherit;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.field { margin-bottom: 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+.pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+  border: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+.pill.hot { background: var(--accent-soft); border-color: var(--accent-soft); color: var(--accent); }
+.pill.good { background: var(--mine-soft); border-color: var(--mine-soft); color: var(--mine); }
+.pill.warn { background: var(--held-soft); border-color: var(--held-soft); color: #8a5c0d; }
+
+.notice {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 11px 14px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+.notice.calm { border-left-color: var(--mine); background: var(--mine-soft); }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+td.num, th.num { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+
+/* --- browse ------------------------------------------------------------- */
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.shows { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+
+.show-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  display: block;
+  width: 100%;
+}
+.show-card:hover { background: #fff; border-color: var(--ink-faint); border-left-color: var(--accent); }
+.show-card h3 { margin: 6px 0 2px; }
+.show-card .where { color: var(--ink-soft); font-size: 0.88rem; }
+.show-card .when { font-size: 0.88rem; margin-top: 6px; }
+.show-card footer {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--rule);
+}
+.show-card .price { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+
+/* --- seat map ----------------------------------------------------------- */
+
+.screen {
+  margin: 6px auto 22px;
+  max-width: 420px;
+  text-align: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding-bottom: 9px;
+  border-bottom: 2px solid var(--rule);
+  border-radius: 0 0 50% 50% / 0 0 14px 14px;
+}
+
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.8rem; color: var(--ink-soft); }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 13px; height: 13px; border-radius: 2px; border: 1px solid var(--rule); }
+
+.section-block + .section-block { margin-top: 26px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; gap: 12px; }
+.section-head .price { font-family: var(--mono); color: var(--accent); }
+
+.seat-rows { display: flex; flex-direction: column; gap: 5px; align-items: center; }
+.seat-row { display: flex; align-items: center; gap: 5px; }
+.seat-row .rl {
+  width: 22px; font-family: var(--mono); font-size: 0.7rem;
+  color: var(--ink-faint); text-align: right; flex: none;
+}
+
+.seat {
+  width: 25px; height: 25px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--ink-faint);
+  padding: 0;
+  cursor: pointer;
+  flex: none;
+}
+.seat:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.seat.sel  { background: var(--accent); border-color: var(--accent); color: #fff; }
+.seat.held { background: var(--held-soft); border-color: #e7cf9d; color: #8a5c0d; cursor: not-allowed; }
+.seat.booked { background: #e8e2d8; border-color: #ded7cb; color: var(--ink-faint); cursor: not-allowed; }
+.seat.mine { background: var(--mine-soft); border-color: #b6d5c9; color: var(--mine); cursor: not-allowed; }
+
+/* Briefly outlines a seat whose status just arrived over the live stream, so a
+ * change made by another browser is visible rather than silent. */
+.seat.flash { animation: flash 1.1s ease-out; }
+@keyframes flash {
+  from { box-shadow: 0 0 0 3px var(--accent); }
+  to   { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* --- selection tray ----------------------------------------------------- */
+
+.tray {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: var(--card);
+  border-top: 1px solid var(--rule);
+  box-shadow: 0 -6px 20px rgba(27, 25, 23, 0.07);
+  padding: 12px 0;
+  z-index: 15;
+}
+.tray .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.tray .seats { font-family: var(--mono); font-size: 0.85rem; }
+.tray .total { font-family: var(--mono); font-size: 1.15rem; font-weight: 600; margin-left: auto; }
+
+/* --- checkout ----------------------------------------------------------- */
+
+.countdown {
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.countdown.urgent { color: var(--accent); }
+
+.stub {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: start;
+}
+.stub .qr { width: 132px; height: 132px; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; }
+.stub .ref { font-family: var(--mono); font-size: 1.15rem; font-weight: 600; letter-spacing: 0.05em; }
+
+/* --- toasts ------------------------------------------------------------- */
+
+#toasts {
+  position: fixed;
+  right: 18px; bottom: 18px;
+  display: flex; flex-direction: column; gap: 8px;
+  z-index: 60;
+  max-width: 340px;
+}
+.toast {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 0.87rem;
+  box-shadow: 0 6px 18px rgba(27, 25, 23, 0.2);
+}
+.toast.bad { background: var(--accent); }
+.toast.good { background: var(--mine); }
+
+/* --- narrow screens ----------------------------------------------------- */
+
+@media (max-width: 720px) {
+  .filters, .grid2, .grid3 { grid-template-columns: 1fr; }
+  .stub { grid-template-columns: 1fr; }
+  .tray .total { margin-left: 0; }
+  .seat { width: 22px; height: 22px; font-size: 0.55rem; }
+  /* The seat grid is the one thing that genuinely cannot shrink to fit a
+   * phone, so it scrolls sideways instead of being squeezed unreadable. */
+  .seat-scroll { overflow-x: auto; padding-bottom: 6px; }
+}

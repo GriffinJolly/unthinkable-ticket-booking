@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Local config and data - never commit these
+.env
+*.db
+*.db-wal
+*.db-shm
+
+# Generated at runtime: saved emails and QR images in file mail mode
+outbox/
+
+# Editors and OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

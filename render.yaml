@@ -1,0 +1,61 @@
+# Render Blueprint - service configuration kept in the repo rather than only in a
+# dashboard nobody else can inspect.
+#
+# The thing this file works around: Render's free tier gives the container an
+# EPHEMERAL filesystem. It is wiped on every deploy, and again whenever a free
+# instance is woken from idle. A SQLite file living on it does not survive.
+#
+# Rather than pay for a persistent disk, the start command re-seeds a fresh
+# database on boot, so a reviewer always arrives at a populated app. seed.py is
+# idempotent - it no-ops when shows already exist - so this stays correct if a
+# real disk is attached later and nothing needs rewriting.
+#
+# Consequence to be aware of: anything a reviewer books is lost when the instance
+# restarts. That is the trade for a free host, not a bug in the app.
+
+services:
+  - type: web
+    name: ticket-booking-system
+    runtime: python
+    plan: free
+
+    buildCommand: pip install -r requirements.txt
+
+    # seed.py first, then the server. Chained with && on purpose: if seeding
+    # fails the deploy fails loudly, instead of quietly serving an empty
+    # catalogue that looks like a broken app.
+    startCommand: python seed.py && python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+
+    # One worker, which is not negotiable. SQLite takes a single writer, and a
+    # second worker would also run its own sweeper and its own SSE broker - so a
+    # seat change in one worker would never reach browsers connected to the
+    # other. Render runs one process per free instance by default; do not add
+    # --workers.
+
+    healthCheckPath: /api/health
+
+    envVars:
+      # The code uses `X | None` annotations, so 3.10 is the floor. Pinned rather
+      # than left to Render's rolling default, which can move under you between
+      # deploys.
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+      # Render generates this per service and keeps it out of the repo. It signs
+      # both session tokens and QR payloads, so changing it invalidates every
+      # issued ticket.
+      - key: JWT_SECRET
+        generateValue: true
+
+      # Set by hand in the dashboard after the first deploy, once you know the
+      # URL Render assigned. It builds the claim links inside waitlist emails -
+      # leave it unset and those links point at 127.0.0.1, which is the single
+      # easiest way to make the waitlist look broken to a reviewer.
+      - key: PUBLIC_BASE_URL
+        sync: false
+
+      # Shorter than the 10-minute default so a hold expiring is something a
+      # reviewer can actually sit and watch. Long enough to complete a real
+      # checkout without the seats vanishing mid-form.
+      - key: HOLD_TTL_SECONDS
+        value: 180

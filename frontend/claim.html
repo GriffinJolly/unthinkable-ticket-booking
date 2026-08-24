@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your seat is waiting — Ticketstub</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Ticket<span>stub</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Landing page for the link in a waitlist offer email. Deliberately its
+         own page rather than a route inside the app: it is opened cold, from an
+         email client, by someone with a five-minute clock running, and it
+         should not have to boot the browse UI first. -->
+    <div class="wrap" id="view" style="max-width: 560px"></div>
+  </main>
+
+  <div id="toasts"></div>
+
+  <script type="module" src="claim.js"></script>
+</body>
+</html>

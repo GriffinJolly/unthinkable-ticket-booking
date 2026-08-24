@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticketstub — book movies and concerts</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="#/shows">Ticket<span>stub</span></a>
+      <nav id="nav"></nav>
+      <div class="who" id="who"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Every screen renders into this one element. Routing is hash-based so
+         the whole app is static files served by StaticFiles - no server-side
+         rewrite rule needed to make deep links work. -->
+    <div class="wrap" id="view"></div>
+  </main>
+
+  <div id="tray"></div>
+  <div id="toasts"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
